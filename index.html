@@ -61,6 +61,7 @@ header{position:absolute;z-index:10;top:.9%;left:2%;opacity:.75;mix-blend-mode:s
     transform:scale(1.05);
     transition:transform var(--photo-zoom-duration) linear var(--speed);
   }
+  .card.photo[data-slot="4"] > img{transform:scale(1.05)}
   @starting-style{
     .card.photo[data-slot="3"] > img{transform:scale(1)}
   }
@@ -133,7 +134,7 @@ const quiet = SCHERMMODUS === 'restaurant';
 const transitionMs = quiet ? 1550 : 1200;
 const intervalMs = quiet ? 8500 : 6100;
 stage.style.setProperty('--speed', transitionMs + 'ms');
-stage.style.setProperty('--photo-zoom-duration', Math.max(0, intervalMs - transitionMs) + 'ms');
+stage.style.setProperty('--photo-zoom-duration', Math.max(0, intervalMs - transitionMs - 350) + 'ms');
 let timer;
 let earliestStep = 0;
 function position(card, slot) {
