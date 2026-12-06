@@ -1,0 +1,1 @@
+window.happeningBeelden = {logos:[],foto:[]};
