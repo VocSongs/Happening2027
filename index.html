@@ -58,8 +58,8 @@ header{position:absolute;z-index:10;top:.9%;left:2%;opacity:.75;mix-blend-mode:s
 @media(prefers-reduced-motion:no-preference){
   .card.photo > img{transform:scale(1);transition:transform var(--speed) ease-out}
   .card.photo[data-slot="3"] > img{
-    transform:scale(1.02);
-    transition:transform 3.5s ease-in-out var(--speed);
+    transform:scale(1.05);
+    transition:transform var(--photo-zoom-duration) linear var(--speed);
   }
   @starting-style{
     .card.photo[data-slot="3"] > img{transform:scale(1)}
@@ -130,7 +130,10 @@ let photos = [];
 let cards = [];
 let center = 0;
 const quiet = SCHERMMODUS === 'restaurant';
-stage.style.setProperty('--speed',quiet ? '1.55s' : '1.2s');
+const transitionMs = quiet ? 1550 : 1200;
+const intervalMs = quiet ? 8500 : 6100;
+stage.style.setProperty('--speed', transitionMs + 'ms');
+stage.style.setProperty('--photo-zoom-duration', Math.max(0, intervalMs - transitionMs) + 'ms');
 let timer;
 let earliestStep = 0;
 function position(card, slot) {
@@ -158,11 +161,11 @@ function makeCard(index, slot) {
 }
 function schedule() {
   clearTimeout(timer);
-  if (playlist.length > 1) timer = setTimeout(advance, quiet ? 8500 : 6100);
+  if (playlist.length > 1) timer = setTimeout(advance, intervalMs);
 }
 function advance() {
   if (playlist.length < 2 || performance.now() < earliestStep) return;
-  earliestStep = performance.now() + (quiet ? 1550 : 1200);
+  earliestStep = performance.now() + transitionMs;
   center++;
   cards.pop().remove();
   cards.forEach((card, index) => position(card, index+1));
