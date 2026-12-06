@@ -17,8 +17,12 @@ const TOON_INFOKNOP = true;
 *{box-sizing:border-box}
 body{margin:0;background:#100e10;color:#faf5eb;font:16px system-ui,sans-serif}
 .stage{height:100svh;min-height:320px;position:relative;overflow:hidden;isolation:isolate;
-background:radial-gradient(ellipse at 75% 38%,#421717,transparent 58%),linear-gradient(130deg,#171416,#0d0b0d 64%,#271618)}
-.stage::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(130deg,transparent 0 15px,#fff 16px,transparent 17px 33px);opacity:.045}
+background:radial-gradient(ellipse at 75% 38%,#361313,transparent 58%),linear-gradient(130deg,#131013,#0b090b 64%,#201215)}
+.stage::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:repeating-linear-gradient(130deg,#ab00012e 0 1px,transparent 1px 33px,#ffcc001b 33px 34px,transparent 34px 66px);
+ mask-image:repeating-linear-gradient(27deg,#000 0 56px,transparent 56px 86px,#000 86px 114px,transparent 114px 162px,#000 162px 238px,transparent 238px 270px);
+}
 .watermark{position:absolute;z-index:-1;right:-1.55%;top:-15.375%;height:137.75%;width:55.1%;object-fit:contain;opacity:.10;mix-blend-mode:screen;transform:rotate(-9deg);pointer-events:none}
 .deck{--corner-radius:13% / 15%;position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .card{position:absolute;width:min(46vw,61vh);height:min(40vw,54vh);object-fit:contain;left:var(--x);top:var(--y);opacity:var(--alpha);
