@@ -21,7 +21,11 @@ background:radial-gradient(ellipse at 75% 38%,#361313,transparent 58%),linear-gr
 .stage::before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background:repeating-linear-gradient(130deg,#ab00012e 0 1px,transparent 1px 33px,#ffcc001b 33px 34px,transparent 34px 66px);
- mask-image:repeating-linear-gradient(27deg,#000 0 56px,transparent 56px 86px,#000 86px 114px,transparent 114px 162px,#000 162px 238px,transparent 238px 270px);
+ mask-image:
+   linear-gradient(to right,#000 0 18%,#000b 43%,#0004 68%,transparent 90%),
+   repeating-linear-gradient(27deg,#000 0 27px,transparent 27px 48px,#000 48px 112px,transparent 112px 163px,#000 163px 182px,transparent 182px 197px,#000 197px 284px,transparent 284px 323px,#000 323px 367px,transparent 367px 419px),
+   repeating-linear-gradient(63deg,#000 0 97px,transparent 97px 116px,#000 116px 172px,#0006 172px 193px,#000 193px 251px,transparent 251px 282px,#000 282px 337px);
+ mask-composite:intersect;
 }
 .watermark{position:absolute;z-index:-1;right:-1.55%;top:-15.375%;height:137.75%;width:55.1%;object-fit:contain;opacity:.10;mix-blend-mode:screen;transform:rotate(-9deg);pointer-events:none}
 .deck{--corner-radius:13% / 15%;position:absolute;inset:0;overflow:hidden;pointer-events:none}
