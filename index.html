@@ -70,7 +70,6 @@ const sponsors = [];
 const stage = document.querySelector('.stage');
 stage.querySelector('.info-link').hidden = !TOON_INFOKNOP;
 const fullscreenButton = stage.querySelector('.fullscreen-toggle');
-const fullscreenLabel = fullscreenButton.querySelector('.fullscreen-label');
 fullscreenButton.hidden = !document.fullscreenEnabled;
 fullscreenButton.addEventListener('click', async () => {
   try {
@@ -79,11 +78,6 @@ fullscreenButton.addEventListener('click', async () => {
   } catch (error) {
     console.warn('Volledig scherm is niet beschikbaar.', error);
   }
-});
-document.addEventListener('fullscreenchange', () => {
-  fullscreenLabel.textContent = document.fullscreenElement === stage
-    ? 'Volledig scherm sluiten'
-    : 'Volledig scherm';
 });
 const deck = document.querySelector('.deck');
 // Each card moves one position in this route per transition.
