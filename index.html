@@ -23,7 +23,7 @@ background:radial-gradient(ellipse at 75% 38%,#421717,transparent 58%),linear-gr
 .deck{--corner-radius:13% / 15%;position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .card{position:absolute;width:min(46vw,61vh);height:min(40vw,54vh);object-fit:contain;left:var(--x);top:var(--y);opacity:var(--alpha);
  transform:translate(-50%,-50%) perspective(1400px) rotateY(var(--turn)) rotate(var(--tilt)) scale(var(--scale));
- transition:left var(--speed) cubic-bezier(.36,.03,.2,1),top var(--speed) cubic-bezier(.36,.03,.2,1),transform var(--speed) cubic-bezier(.36,.03,.2,1),opacity var(--speed),filter var(--speed);
+ transition:left var(--speed) cubic-bezier(.36,.03,.2,1),top var(--speed) cubic-bezier(.36,.03,.2,1),transform var(--speed) cubic-bezier(.36,.03,.2,1),opacity var(--speed),filter var(--speed),z-index var(--speed) linear;
  filter:drop-shadow(0 12px 25px #0008) drop-shadow(-5px 3px 14px #b51a232e) drop-shadow(5px 5px 15px #eab82b1d);z-index:var(--layer)}
 .card.photo{width:min(var(--photo-width),55vw,86vh);height:auto;aspect-ratio:var(--ratio);overflow:hidden}
 .photo > img{display:block;width:100%;height:100%;object-fit:contain}
@@ -110,7 +110,7 @@ const slots = [
 [8,108,.22,-15,28,0,1],
 [11,83,.32,-12,24,.34,2],
 [19,62,.46,-7,15,.62,3],
-[50,52,1.12,0,0,1,9],
+[50,52,1.232,0,0,1,9],
 [81,52,.45,8,-17,.56,4],
 [90,34,.29,13,-24,.30,2],
 [98,14,.18,18,-32,0,1]
