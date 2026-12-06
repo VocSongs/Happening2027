@@ -8,8 +8,17 @@
 *{box-sizing:border-box}
 body{margin:0;color:#faf5eb;background:#100e10;font:16px/1.6 system-ui,sans-serif}
 .stage{height:100svh;min-height:320px;position:relative;overflow:hidden;isolation:isolate;
-background:radial-gradient(ellipse at 75% 38%,#421717,transparent 58%),linear-gradient(130deg,#171416,#0d0b0d 64%,#271618)}
-.stage::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(130deg,transparent 0 15px,#fff 16px,transparent 17px 33px);opacity:.045}
+background:radial-gradient(ellipse at 75% 38%,#361313,transparent 58%),linear-gradient(130deg,#131013,#0b090b 64%,#201215)}
+.stage::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:repeating-linear-gradient(130deg,#ab00012e 0 1px,transparent 1px 33px,#ffcc001b 33px 34px,transparent 34px 66px);
+ background:repeating-linear-gradient(130deg,oklch(0.46550 0.21003 29.098 / 18.039%) 0 1px,transparent 1px 33px,oklch(0.86521 0.19451 90.382 / 10.588%) 33px 34px,transparent 34px 66px);
+ mask-image:
+   linear-gradient(to right,#000 0 18%,#000b 43%,#0004 68%,transparent 90%),
+   repeating-linear-gradient(27deg,#000 0 27px,transparent 27px 48px,#000 48px 112px,transparent 112px 163px,#000 163px 182px,transparent 182px 197px,#000 197px 284px,transparent 284px 323px,#000 323px 367px,transparent 367px 419px),
+   repeating-linear-gradient(63deg,#000 0 97px,transparent 97px 116px,#000 116px 172px,#0006 172px 193px,#000 193px 251px,transparent 251px 282px,#000 282px 337px);
+ mask-composite:intersect;
+}
 .watermark{position:absolute;z-index:-1;right:-1.55%;top:-15.375%;height:137.75%;width:55.1%;object-fit:contain;opacity:.10;mix-blend-mode:screen;transform:rotate(-9deg);pointer-events:none}
 .stage{height:auto;min-height:100svh}
 .watermark{position:fixed;max-height:138vh}
