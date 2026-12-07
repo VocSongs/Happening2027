@@ -24,7 +24,7 @@ background:radial-gradient(ellipse at 75% 38%,#361313,transparent 58%),linear-gr
 .watermark{position:fixed;max-height:138vh}
 main{width:min(1280px,92%);margin:auto;padding:clamp(22px,6vw,80px) 0}
 .hero{display:grid;grid-template-columns:clamp(128.125px,23.4375vw,257.8125px) minmax(0,1fr);align-items:start;gap:clamp(18px,5vw,70px);margin-bottom:clamp(30px,5vw,65px)}
-.logo{width:100%;height:auto;mix-blend-mode:screen;opacity:.75}
+.logo{width:100%;height:auto;mix-blend-mode:screen;opacity:.75;pointer-events:none}
 .date{color:#ffda83;font-weight:750;margin:0 0 .45rem}
 h1,h2{line-height:1.04;margin:0}
 h1{font:700 italic clamp(28px,5.6vw,78px)/1.02 Georgia,serif;letter-spacing:-.043em}
@@ -50,7 +50,7 @@ section p{color:#f0dfda}
 .hero-copy h1{white-space:nowrap;font-size:clamp(15px,4.7vw,72px)}
 .hero-copy h1 span{display:inline-block}
 .hero{margin-bottom:clamp(12px,2vw,24px)}
-.info-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.info-nav{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .info-nav .language{margin-bottom:0}
 .back-link{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .7rem;border:1px solid #ffdd9950;border-radius:8px;background:#241519;color:#ffda83;font-weight:700;text-decoration:none}
 .back-link:hover,.back-link:focus-visible{background:#ffda83;color:#231714}
