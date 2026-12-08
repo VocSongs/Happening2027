@@ -86,7 +86,6 @@ header{position:absolute;z-index:10;top:.9%;left:2%;opacity:.75;mix-blend-mode:s
 <button class="fullscreen-toggle" type="button" lang="en" hidden><span aria-hidden="true">⛶</span><span class="fullscreen-label">Full screen</span></button>
 <a class="info-link" href="info.html" hidden>Interesse? Klik hier voor meer info.</a>
 </main>
-<script src="beelden.js?v=033d96b6d55a"></script>
 <script>
 const sponsors = [];
 const stage = document.querySelector('.stage');
@@ -221,8 +220,30 @@ async function loadFolderImages(paths, photo) {
   }));
   return images.filter(Boolean);
 }
+async function loadManifest() {
+  if (location.protocol !== 'file:') {
+    try {
+      const response = await fetch('beelden-online.json', {cache: 'no-cache'});
+      if (!response.ok) throw new Error('De online beeldenlijst is niet beschikbaar.');
+      const manifest = await response.json();
+      const encodePaths = paths => paths.map(path => path.split('/').map(encodeURIComponent).join('/'));
+      return {logos: encodePaths(manifest.logos), foto: encodePaths(manifest.foto)};
+    } catch (error) {
+      console.warn('De lokale beeldenlijst wordt gebruikt.', error);
+    }
+  }
+
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'beelden.js';
+    script.onload = () => resolve(window.happeningBeelden || {logos: [], foto: []});
+    script.onerror = () => reject(new Error('De lokale beeldenlijst kon niet worden geladen.'));
+    document.head.append(script);
+  });
+}
+
 async function start() {
-  const manifest = window.happeningBeelden || {logos:[],foto:[]};
+  const manifest = await loadManifest();
   const [folderSponsors,folderPhotos] = await Promise.all([
     loadFolderImages(manifest.logos,false),loadFolderImages(manifest.foto,true)
   ]);
