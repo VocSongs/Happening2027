@@ -1,6 +1,14 @@
-﻿Sponsorbeelden (2)
-logos/Atlas Copco Jan.png
+﻿Sponsorbeelden (10)
+logos/Atlas Copco.png
 logos/Energreen.png
+logos/GTJ Construct.png
+logos/Keulers.png
+logos/Oben.png
+logos/Plusquin.png
+logos/SBB.png
+logos/SKF.png
+logos/Thomas Drink 2.png
+logos/VDAB.png
 
 Sfeerfotos (
 101
