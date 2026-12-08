@@ -1,0 +1,21 @@
+---
+layout: null
+---
+{
+{% assign folders = "foto,logos" | split: "," %}
+{% assign image_extensions = ".avif,.gif,.jpeg,.jpg,.png,.svg,.webp,.bmp,.ico" | split: "," %}
+{% for folder in folders %}
+  {{ folder | jsonify }}: [
+  {% assign prefix = folder | prepend: "/" | append: "/" %}
+  {% assign separator = "" %}
+  {% for file in site.static_files %}
+    {% assign directory = file.path | slice: 0, prefix.size %}
+    {% assign extension = file.extname | downcase %}
+    {% if directory == prefix and image_extensions contains extension %}
+      {{ separator }}{{ file.path | remove_first: "/" | jsonify }}
+      {% assign separator = "," %}
+    {% endif %}
+  {% endfor %}
+  ]{% unless forloop.last %},{% endunless %}
+{% endfor %}
+}
