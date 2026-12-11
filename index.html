@@ -2,6 +2,16 @@
 <html lang="nl">
 <head>
 <script>
+(function () {
+  var isTV = /Web[O0]S|NetCast|Smart-TV|SmartTV|HbbTV/i.test(navigator.userAgent);
+  var hasCardLayout = window.CSS && CSS.supports('aspect-ratio', '1 / 1') &&
+    CSS.supports('width', 'min(10px, 20px)');
+  if (isTV && !hasCardLayout && /^https?:$/.test(location.protocol)) {
+    location.replace('tv.html');
+  }
+}());
+</script>
+<script>
 // SCHERMMODUS
 // Wijzig 'feesttent' in 'restaurant' voor een rustiger tempo.
 // Sla dit HTML-bestand op en vernieuw de pagina.
