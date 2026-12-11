@@ -16,7 +16,7 @@ const TOON_INFOKNOP = true;
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#100e10;color:#faf5eb;font:16px system-ui,sans-serif}
-.stage{height:100svh;min-height:320px;position:relative;overflow:hidden;isolation:isolate;
+.stage{height:100vh;height:100svh;min-height:320px;position:relative;overflow:hidden;isolation:isolate;
 background:radial-gradient(ellipse at 75% 38%,#361313,transparent 58%),linear-gradient(130deg,#131013,#0b090b 64%,#201215)}
 .stage::before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -164,7 +164,7 @@ function makeCard(index, slot) {
   // Match visual area across formats while limiting unusually wide or tall images.
   const width = Math.min(63, 54 * ratio, 53 * Math.sqrt(ratio));
   card.style.setProperty('--card-width',width+'vh');
-  card.append(image);
+  card.appendChild(image);
   position(card, slot);
   return card;
 }
@@ -179,14 +179,15 @@ function advance() {
   cards.pop().remove();
   cards.forEach((card, index) => position(card, index+1));
   const card = makeCard(center+3,0);
-  deck.prepend(card);
+  deck.insertBefore(card, deck.firstChild);
   cards.unshift(card);
   schedule();
 }
 function reset() {
   center = 0;
   cards = playlist.length > 1 ? slots.map((_, slot) => makeCard(3-slot,slot)) : playlist.length ? [makeCard(0,3)] : [];
-  deck.replaceChildren(...cards);
+  deck.textContent = '';
+  cards.forEach(card => deck.appendChild(card));
   schedule();
 }
 function rebuildPlaylist() {
@@ -207,17 +208,15 @@ function rebuildPlaylist() {
 }
 
 async function loadFolderImages(paths, photo) {
-  const images = await Promise.all(paths.map(async path => {
+  const images = await Promise.all(paths.map(path => new Promise(resolve => {
     const image = new Image();
+    image.onload = () => resolve({
+      src:path, name:decodeURIComponent(path.split('/').pop()), photo,
+      ratio:image.naturalWidth/image.naturalHeight
+    });
+    image.onerror = () => resolve(null);
     image.src = path;
-    try {
-      await image.decode();
-      return {src:path,name:decodeURIComponent(path.split('/').pop()),photo,
-        ratio:image.naturalWidth/image.naturalHeight};
-    } catch {
-      return null;
-    }
-  }));
+  })));
   return images.filter(Boolean);
 }
 async function loadManifest() {
@@ -238,7 +237,7 @@ async function loadManifest() {
     script.src = 'beelden.js';
     script.onload = () => resolve(window.happeningBeelden || {logos: [], foto: []});
     script.onerror = () => reject(new Error('De lokale beeldenlijst kon niet worden geladen.'));
-    document.head.append(script);
+    document.head.appendChild(script);
   });
 }
 
@@ -253,7 +252,7 @@ async function start() {
 }
 start().catch(error => {
   console.warn('De carrousel kon niet worden geladen.', error);
-}).finally(() => {
+}).then(() => {
   document.querySelector('.loading-message').hidden = true;
 });
 </script>
